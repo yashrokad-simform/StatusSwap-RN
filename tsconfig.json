@@ -10,9 +10,22 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "resolveJsonModule": true,
-    "lib": ["ES2020", "DOM"],
-    "types": ["react", "react-native"]
+    "lib": [
+      "ES2020",
+      "DOM"
+    ],
+    "types": [
+      "react",
+      "react-native"
+    ]
   },
-  "include": ["app/**/*.ts", "app/**/*.tsx", "global.d.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "global.d.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ],
+  "extends": "expo/tsconfig.base"
 }

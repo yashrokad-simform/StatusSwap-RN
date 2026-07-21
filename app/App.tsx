@@ -1,11 +1,13 @@
 import * as Sentry from '@sentry/react-native';
-import React, { type FC} from 'react';
-import { StatusBar } from 'react-native';
+import React, { type FC } from 'react';
+import { StatusBar, View, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { persistor, store } from './redux';
 import { AppContainer } from './navigation';
+import { useTheme } from './hooks';
+import { Colors } from './theme';
 
 /**
  * The main App component.
@@ -14,16 +16,24 @@ import { AppContainer } from './navigation';
  * @returns The App component is being returned
  */
 const App: FC = () => {
+  const { theme, isDark } = useTheme();
+
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <SafeAreaProvider>
-          <StatusBar backgroundColor={'transparent'} barStyle={'dark-content'} />
-          <AppContainer />
+          <View style={[styles.root, { backgroundColor: Colors[theme]?.background }]}> 
+            <StatusBar backgroundColor={'transparent'} barStyle={isDark ? 'light-content' : 'dark-content'} />
+            <AppContainer />
+          </View>
         </SafeAreaProvider>
       </PersistGate>
     </Provider>
   );
 };
+
+const styles = StyleSheet.create({
+  root: { flex: 1 }
+});
 
 export default Sentry.wrap(App);
